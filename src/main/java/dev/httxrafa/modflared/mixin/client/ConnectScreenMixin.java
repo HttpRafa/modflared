@@ -33,7 +33,7 @@ public abstract class ConnectScreenMixin extends Screen implements IConnectScree
     private Component status;
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
         // This screen starts drawing before the connection is established, so we need to check if the status is null
         // We're also checking if the status is the default "Connecting..." status, because we know we've connected to the server
         // when the status changes

@@ -3,8 +3,7 @@
   "package": "dev.httxrafa.modflared.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ConnectionMixin",
-    "client.ConnectScreenRunnableMixin"
+    "ConnectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -16,6 +15,7 @@
     "client.ConnectScreenMixin",
     "client.OnlineServerEntryMixin",
     "client.ServerDataMixin",
-    "client.ServerStatusPingerMixin"
+    "client.ServerStatusPingerMixin",
+    "client.ConnectScreenRunnableMixin"
   ]
 }
