@@ -4,9 +4,10 @@ import dev.httxrafa.modflared.Modflared;
 import dev.httxrafa.modflared.interfaces.mixin.IConnection;
 import dev.httxrafa.modflared.tunnel.RunningTunnel;
 import net.minecraft.network.Connection;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.DisconnectionDetails;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -23,8 +24,8 @@ public abstract class ConnectionMixin implements IConnection {
         return ClientConnection.connect(Modflared.TUNNEL_MANAGER.handleConnect(address, connection).address(), useEpoll, connection);
     }*/
 
-    @Inject(method = "disconnect*", at = @At("TAIL"))
-    public void disconnect(Component disconnectReason, CallbackInfo callbackInfo) {
+    @Inject(method = "disconnect(Lnet/minecraft/network/DisconnectionDetails;)V", at = @At("TAIL"))
+    public void disconnect(@Coerce DisconnectionDetails details, CallbackInfo callbackInfo) {
         synchronized(this) {
             if(this.modflared$runningTunnel != null) {
                 Modflared.TUNNEL_MANAGER.closeTunnel(this.modflared$runningTunnel);

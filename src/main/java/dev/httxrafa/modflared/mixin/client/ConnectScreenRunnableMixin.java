@@ -19,7 +19,7 @@ import java.net.InetSocketAddress;
 public class ConnectScreenRunnableMixin {
 
     @Redirect(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/Connection;connect(Ljava/net/InetSocketAddress;Lnet/minecraft/server/network/EventLoopGroupHolder;Lnet/minecraft/network/Connection;)Lio/netty/channel/ChannelFuture;"))
-    private @NotNull ChannelFuture connect(@NotNull InetSocketAddress address, EventLoopGroupHolder holder, Connection connection) {
+    private @NotNull ChannelFuture connect(@NotNull InetSocketAddress address, EventLoopGroupHolder eventLoopGroupHolder, Connection connection) {
         var status = Modflared.TUNNEL_MANAGER.handleConnect(address);
         Modflared.TUNNEL_MANAGER.prepareConnection(status, connection);
 
@@ -28,7 +28,7 @@ public class ConnectScreenRunnableMixin {
             ((IConnectScreen) connectScreen).setStatus(status);
         }
 
-        return Connection.connect(status.state() == TunnelStatus.State.USE ? status.runningTunnel().access().tunnelAddress() : address, holder, connection);
+        return Connection.connect(status.state() == TunnelStatus.State.USE ? status.runningTunnel().access().tunnelAddress() : address, eventLoopGroupHolder, connection);
     }
 
 }
